@@ -1,0 +1,9 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/revision-engine",
+  "crates/ingestion",
+  "crates/normalization",
+  "crates/forecast-metrics",
+  "crates/data-cli",
+]
