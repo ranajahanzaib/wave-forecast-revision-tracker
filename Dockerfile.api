@@ -1,0 +1,16 @@
+FROM golang:1.27.4-alpine3.24 AS build
+WORKDIR /src
+COPY services/api/go.mod ./services/api/go.mod
+COPY services/api/*.go ./services/api/
+WORKDIR /src/services/api
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/wavetrace-api .
+
+FROM alpine:3.24
+RUN addgroup -S wavetrace && adduser -S -G wavetrace -u 10001 wavetrace && apk add --no-cache ca-certificates
+WORKDIR /app
+COPY --from=build --chown=wavetrace:wavetrace /out/wavetrace-api /app/wavetrace-api
+COPY --chown=wavetrace:wavetrace data/processed /app/data/processed
+ENV WAVETRACE_ROOT=/app API_ADDR=:8080
+USER wavetrace
+EXPOSE 8080
+ENTRYPOINT ["/app/wavetrace-api"]
