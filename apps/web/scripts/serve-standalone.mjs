@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
 import { cp, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,10 +12,13 @@ await cp(
   path.join(standaloneDir, ".next/static"),
   { recursive: true, force: true },
 );
-await cp(path.join(appDir, "public"), path.join(standaloneDir, "public"), {
-  recursive: true,
-  force: true,
-});
+const publicDir = path.join(appDir, "public");
+if (existsSync(publicDir)) {
+  await cp(publicDir, path.join(standaloneDir, "public"), {
+    recursive: true,
+    force: true,
+  });
+}
 
 const server = spawn(process.execPath, ["server.js"], {
   cwd: standaloneDir,
