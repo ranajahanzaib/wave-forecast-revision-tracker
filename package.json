@@ -1,0 +1,12 @@
+{
+  "name": "wavetrace",
+  "private": true,
+  "packageManager": "pnpm@10.6.3",
+  "scripts": {
+    "dev:web": "pnpm --dir apps/web dev --hostname 0.0.0.0",
+    "dev:api": "cd services/api && go run .",
+    "build:web": "pnpm --dir apps/web build",
+    "lint:web": "pnpm --dir apps/web lint",
+    "test:e2e": "pnpm --dir apps/web test:e2e"
+  }
+}
