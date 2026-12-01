@@ -1,0 +1,32 @@
+{
+  "repository": "tharinduperera/sl-fisheries-weather-daily",
+  "revision": "04baf4a936fbae9934d047b77e1c715ed8a195c3",
+  "downloaded_at_utc": "2026-12-01T05:56:34.709129+00:00",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 375,
+      "sha256": "eeab479f7615399fe8d2485cf59c6c4536562aab2b9a2d42c6319cd90447c5df"
+    },
+    {
+      "path": "data/marine_forecasts/year=2026/marine.parquet",
+      "bytes": 28192,
+      "sha256": "35ec2ab61d0d38cfced1b5b9a18b716dcf6a835453b48e0e691ac61e93064236"
+    },
+    {
+      "path": "metadata/coverage.json",
+      "bytes": 13,
+      "sha256": "dc14f44327a2d08b8548b96c989ce4ebd215947718ed9ec26f01ba55fc24afdd"
+    },
+    {
+      "path": "metadata/manifest.json",
+      "bytes": 37,
+      "sha256": "242d5f8c828ad775b6af3fb8381ceaeb11647810a3127fd51bff1ccd9a30ec5a"
+    },
+    {
+      "path": "metadata/sites.csv",
+      "bytes": 2651,
+      "sha256": "77e3e179d76f318142a186a7ea88e9fee82914b0e08587a8b5d07b3e4ddb8180"
+    }
+  ]
+}
