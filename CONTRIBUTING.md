@@ -1,46 +1,25 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Contributions that improve the analysis, data provenance, accessibility, reliability or documentation are welcome.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Before opening a pull request
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
-
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
-
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+1. Search existing issues and pull requests for related work. For substantial changes, open an issue to discuss scope before investing in implementation.
+2. Follow the setup instructions in the [README](README.md). The project uses Rust, Go, Python with `uv`, and TypeScript with `pnpm`.
+3. Keep source observations, reanalysis and operational forecasts distinct. Do not add synthetic observations or describe forecast agreement as accuracy.
+4. For changes to calculations or data processing, include tests and document the eligibility rules, units, sample counts and provenance affected by the change.
+5. Run the checks relevant to the change before submitting:
 
    ```bash
-   git checkout -b feature-name
+   make test
+   make lint
+   make build
    ```
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+## Pull requests
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+Use a clear, conventional title such as `fix: preserve snapshot gaps` or `docs: clarify observation matching`. Describe the reason for the change, its behavior, data or API impact, and the checks run. Include screenshots for visible interface changes. Call out any remaining limitations or compatibility changes.
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
+By contributing, you agree that your contribution is submitted under the repository's [MIT License](LICENSE).
 
-6. **Push Changes**: Push your changes to your fork:
-
-   ```bash
-   git push origin feature-name
-   ```
-
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all project spaces.
