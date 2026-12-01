@@ -18,12 +18,6 @@ jobs:
     name: Build and test
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      UV_CACHE_DIR: ${{ runner.temp }}/wavetrace-uv-cache
-      PNPM_CACHE_DIR: ${{ runner.temp }}/wavetrace-pnpm-cache
-      CARGO_HOME: ${{ runner.temp }}/wavetrace-cargo-home
-      GOCACHE: ${{ runner.temp }}/wavetrace-go-cache
-      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/wavetrace-playwright-browsers
 
     steps:
       - name: Check out source
@@ -67,9 +61,13 @@ jobs:
 
       - name: Install Playwright browser
         run: pnpm --dir apps/web exec playwright install --with-deps chromium
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/wavetrace-playwright-browsers
 
       - name: Run tests
         run: make test
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/wavetrace-playwright-browsers
 
       - name: Run linters
         run: make lint
